@@ -1,0 +1,24 @@
+@page "/events"
+@page "/"
+@using EventEase.Models
+@using EventEase.Services
+@using EventEase.Components
+@inject EventService EventService
+
+<h3>Upcoming Events</h3>
+
+<div class="event-container">
+    @* Virtualization optimizes performance for large datasets (Activity 2) *@
+    <Virtualize Items="events" Context="evt">
+        <EventCard Event="evt" />
+    </Virtualize>
+</div>
+
+@code {
+    private List<EventItem> events = new();
+
+    protected override void OnInitialized()
+    {
+        events = EventService.GetEvents();
+    }
+}

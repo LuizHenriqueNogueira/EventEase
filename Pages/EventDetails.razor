@@ -1,0 +1,42 @@
+@page "/events/{Id:int}"
+@using EventEase.Models
+@using EventEase.Services
+@inject EventService EventService
+@inject NavigationManager NavManager
+
+@if (currentEvent == null)
+{
+    <div class="alert alert-danger">
+        <h4>Event Not Found</h4>
+        <p>The event you are looking for does not exist or the URL is invalid.</p>
+        <a href="/events" class="btn btn-secondary">Back to Events</a>
+    </div>
+}
+else
+{
+    <h3>@currentEvent.Name</h3>
+    <p><strong>Date:</strong> @currentEvent.Date.ToLongDateString()</p>
+    <p><strong>Location:</strong> @currentEvent.Location</p>
+    <p><strong>Current Attendees:</strong> @currentEvent.AttendanceCount</p>
+
+    <button class="btn btn-success" @onclick="GoToRegistration">Register for this Event</button>
+    <a href="/events" class="btn btn-outline-secondary ms-2">Back</a>
+}
+
+@code {
+    [Parameter]
+    public int Id { get; set; }
+    
+    private EventItem? currentEvent;
+
+    protected override void OnParametersSet()
+    {
+        // Null check prevents routing errors (Activity 2)
+        currentEvent = EventService.GetEventById(Id);
+    }
+
+    private void GoToRegistration()
+    {
+        NavManager.NavigateTo($"/register/{Id}");
+    }
+}

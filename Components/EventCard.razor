@@ -1,0 +1,15 @@
+@using EventEase.Models
+
+<div class="card mb-3 shadow-sm">
+    <div class="card-body">
+        <h5 class="card-title">@Event.Name</h5>
+        <p class="card-text"><strong>Date:</strong> @Event.Date.ToShortDateString()</p>
+        <p class="card-text"><strong>Location:</strong> @Event.Location</p>
+        <a href="/events/@Event.Id" class="btn btn-primary">View Details</a>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public EventItem Event { get; set; } = new();
+}
